@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true"></div>
+    <div>
+      <h1>Token Radar</h1>
+      <p class="sub">Pre-token protocols ranked by implied launch value, each with a farm plan</p>
+    </div>
+  </div>
+  <div class="meta" id="meta"></div>
+</header>
+
+<section class="audit" id="audit" aria-label="Model audit"></section>
+
+<section class="controls" aria-label="Board controls">
+  <label class="ctl">Search
+    <input id="q" type="search" placeholder="protocol name or slug" autocomplete="off">
+  </label>
+  <label class="ctl">Category
+    <select id="cat"></select>
+  </label>
+  <label class="ctl check">
+    <input id="watchOnly" type="checkbox"> Watchlist only
+  </label>
+  <label class="ctl">Sort by
+    <select id="sort">
+      <option value="rank">Rank (implied value)</option>
+      <option value="tvl">TVL</option>
+      <option value="change">7-day TVL change</option>
+      <option value="age">Age (oldest first)</option>
+    </select>
+  </label>
+  <div class="count" id="count"></div>
+</section>
+
+<main class="layout">
+  <section class="boardwrap" aria-label="Ranked board">
+    <table class="board" id="board">
+      <thead>
+        <tr>
+          <th class="num">#</th>
+          <th>Protocol</th>
+          <th>Category</th>
+          <th class="num">TVL</th>
+          <th class="num">7d</th>
+          <th class="num">Implied value</th>
+          <th class="num">Band</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="empty" id="empty" hidden>No protocol matches this filter. Clear the search or pick another category.</p>
+  </section>
+
+  <aside class="detail" id="detail" aria-label="Protocol detail"></aside>
+</main>
+
+<section class="live" aria-label="Live token protocols">
+  <h2>Already trading — kept off the board</h2>
+  <p class="note">These protocols record a token, so the market prices them; the radar ranks only the pre-token ones above. Shown for scale, by market cap.</p>
+  <div class="livegrid" id="live"></div>
+</section>
+
+<footer class="foot">
+  <p>Implied value is this entry's own claim, fitted at runtime from the snapshot's priced protocols — never a make.fun figure. A protocol listed here records no token on DefiLlama; that is not proof it has none. Farming carries risk: use only official links, never sign a blind transaction, never share a seed phrase.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
